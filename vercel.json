@@ -1,0 +1,10 @@
+{
+  "functions": {
+    "app/reviews/[slug]/page.tsx": {
+      "maxDuration": 10
+    },
+    "app/new-products/[slug]/page.tsx": {
+      "maxDuration": 10
+    }
+  }
+}

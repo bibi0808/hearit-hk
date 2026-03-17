@@ -16,20 +16,41 @@ export default function RadarChart({ title, labels, data }: RadarProps) {
     datasets: [{
       label: title,
       data,
-      backgroundColor: 'rgba(234, 179, 8, 0.2)',
-      borderColor: '#EAB308',
-      borderWidth: 3,
-      pointBackgroundColor: '#EAB308',
-      pointBorderColor: '#fff',
+      backgroundColor: 'rgba(212, 160, 23, 0.1)',
+      borderColor: '#D4A017',
+      borderWidth: 2,
+      pointBackgroundColor: '#D4A017',
+      pointBorderColor: '#F5F5F5',
     }],
   };
   const options = {
-    scales: { r: { min: 1, max: 5, ticks: { stepSize: 1 } } },
+    scales: {
+      r: {
+        min: 0,
+        max: 5,
+        ticks: {
+          stepSize: 1,
+          color: '#D4A017',
+          font: {
+            size: typeof window !== 'undefined' && window.innerWidth < 768 ? 20 : 16,
+            strokeStyle: '#FFFFFF',
+            strokeWidth: 2,
+          },
+          backdropColor: '#1F1F1F',
+          callback: function(value: any) {
+            return value.toString();
+          }
+        },
+        grid: { color: '#555555' },
+        angleLines: { color: '#555555' },
+        pointLabels: { color: '#D4A017', font: { size: 16 } },
+      }
+    },
     plugins: { legend: { display: false } },
   };
   return (
-    <div className="bg-[#0A2540] p-6 rounded-2xl border border-yellow-400/30">
-      <h3 className="text-xl font-bold text-yellow-400 mb-4 text-center">{title}</h3>
+    <div className="bg-[#2A2A2A] p-3 rounded-lg">
+      <h3 className="text-[#D4A017] text-lg font-semibold mb-3 text-center">{title}</h3>
       <Radar data={chartData} options={options} />
     </div>
   );
