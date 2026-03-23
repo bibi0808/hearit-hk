@@ -49,10 +49,11 @@ export async function getAllReviews() {
       score: page.properties['總分']?.number || 0,
       status: page.properties['狀態']?.select?.name || '',
       image: page.cover?.external?.url || '',
-    }));
+    } as Review));
   } catch (error: any) {
     console.error('❌ Notion API 錯誤：', error.message || error);
-    throw error;
+    console.log('📝 使用空數據繼續構建...');
+    return [];
   }
 }
 
@@ -103,7 +104,8 @@ export async function getNewProducts() {
     } as NewProduct));
   } catch (error: any) {
     console.error('❌ Notion API 錯誤：', error.message || error);
-    throw error;
+    console.log('📝 使用空數據繼續構建...');
+    return [];
   }
 }
 
